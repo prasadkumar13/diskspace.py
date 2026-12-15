@@ -1,45 +1,48 @@
 # diskspace.py — Disk Space Analyzer
 
-A fast, pure-standard-library Python CLI tool that scans any folder or drive, calculates cumulative folder sizes, and reports the largest folders and files.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![Stdlib Only](https://img.shields.io/badge/Dependencies-None%20(stdlib)-green)
+![CLI](https://img.shields.io/badge/Interface-CLI-lightgrey)
 
-## What It Does
+A fast, pure-standard-library Python CLI tool that scans any folder or drive, calculates cumulative folder sizes, and reports the largest folders and files — so you instantly see what's eating your disk.
 
-- Recursively scans a directory tree using `os.walk`
-- Gracefully skips files or folders with permission errors and reports how many were skipped
-- Displays progress every 1,000 files (`scanned 5000 files...`)
-- Lists the **Top 15 biggest folders** (including all nested subfolders) and **Top 10 biggest files** in human-readable units (`B`, `KB`, `MB`, `GB`)
+Part of the **1000 Projects** series — Python CLI tools carry the `.py` suffix. Day 8 of the daily mini-project streak.
 
-## How to Run
+## ✨ Features
+
+- **Recursive Scan** — Walks the whole directory tree with `os.walk`, summing every file.
+- **Crash-Proof** — Skips files/folders with permission errors and reports how many were skipped, instead of dying mid-scan.
+- **Live Progress** — Prints a progress line every 1,000 files (`scanned 5000 files...`) so big drives don't feel frozen.
+- **Top 15 Biggest Folders** — Recursive sizes (nested subfolders included), biggest first.
+- **Top 10 Biggest Files** — Full paths of the single largest files hiding in the tree.
+- **Human-Readable Sizes** — Everything in `B / KB / MB / GB` via a `format_size()` helper.
+- **Scan-Again Loop** — After the report, scan another path without restarting.
+
+## 🛠️ Tech Stack
+
+- **Python 3.10+** — standard library only (`os`), zero installs
+
+## 📁 Project Structure
+
+```text
+diskspace.py/
+├── diskspace.py   # Main CLI (scan, report, loop)
+└── README.md      # Documentation
+```
+
+## 🚀 How to Run
 
 ```bash
+git clone https://github.com/prasadkumar13/diskspace.py.git
+cd diskspace.py
 python diskspace.py
 ```
 
-## Example Report
+Then enter any folder or drive path, e.g. `E:\` or `C:\Users\<you>\Downloads`.
 
-```text
-=== diskspace.py — Disk Space Analyzer ===
+## 👨‍💻 Author
 
-Enter folder or drive path to scan: E:\Projects\Sample
-Scanning E:\Projects\Sample...
+**Prasad Kumar Pradhan** — CSE (AI & ML) undergraduate at GITA Autonomous College, Bhubaneswar.
 
-============================================================
-Scan Report for: E:\Projects\Sample
-Total Size  : 26.00 MB
-Total Files : 3
-Skipped     : 0 (permission/access errors)
-============================================================
-
-Top 15 Biggest Folders:
-------------------------------------------------------------
-   1.   26.00 MB  E:\Projects\Sample
-   2.   25.00 MB  E:\Projects\Sample\media
-   3.   20.00 MB  E:\Projects\Sample\media\videos
-   4.    1.00 MB  E:\Projects\Sample\docs
-
-Top 10 Biggest Files:
-------------------------------------------------------------
-   1.   20.00 MB  E:\Projects\Sample\media\videos\clip.bin
-   2.    5.00 MB  E:\Projects\Sample\media\image.bin
-   3.    1.00 MB  E:\Projects\Sample\docs\notes.bin
-```
+- GitHub: [@prasadkumar13](https://github.com/prasadkumar13)
+- LinkedIn: [prasad-kumar](https://www.linkedin.com/in/prasad-kumar-b47bb7378)
