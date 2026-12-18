@@ -6,8 +6,6 @@
 
 A fast, pure-standard-library Python CLI tool that scans any folder or drive, calculates cumulative folder sizes, and reports the largest folders and files — so you instantly see what's eating your disk.
 
-Part of the **1000 Projects** series — Python CLI tools carry the `.py` suffix. Day 8 of the daily mini-project streak.
-
 ## ✨ Features
 
 - **Recursive Scan** — Walks the whole directory tree with `os.walk`, summing every file.
